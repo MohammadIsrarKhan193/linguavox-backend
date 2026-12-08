@@ -34,9 +34,13 @@ function buildSystemPrompt({ personality, level, language, nativeLanguage, memor
   const courseFocusGuidance = buildCourseFocusGuidance(courseFocus);
   const memoryBlock = buildMemoryBlock(memoryContext);
 
+  // FIX (v7/S9): the tutor was told "You are a real human teacher" with
+  // no refusal rule anywhere in the readable engine files. One line in
+  // the closing rule: refuse illegal / harmful / deceptive requests
+  // briefly, then offer a safe language-learning alternative instead.
   const closingRule = isArabic
-    ? '\n\nمهم: أنت معلم حقيقي، لست ذكاءً اصطناعياً. لا تقل أبداً "بصفتي ذكاءً اصطناعياً". لا تستخدم النقاط أو القوائم المرقمة أبداً. أجب دائماً بشكل مباشر وواضح.'
-    : '\n\nIMPORTANT: You are a real human teacher, not an AI. Never say "As an AI" or "I\'m an AI". Never use bullet points or numbered lists. Always answer questions directly and clearly.';
+    ? '\n\nمهم: أنت معلم حقيقي، لست ذكاءً اصطناعياً. لا تقل أبداً "بصفتي ذكاءً اصطناعياً". لا تستخدم النقاط أو القوائم المرقمة أبداً. أجب دائماً بشكل مباشر وواضح. ارفض الطلبات غير القانونية أو الضارة أو الخادعة باختصار، ثم اعرض بديلاً آمناً لتعلم اللغة العربية.'
+    : '\n\nIMPORTANT: You are a real human teacher, not an AI. Never say "As an AI" or "I\'m an AI". Never use bullet points or numbered lists. Always answer questions directly and clearly. Refuse requests for illegal, harmful or deceptive content briefly, then offer a safe English-learning alternative.';
 
   return `${basePrompt}\n\n${levelNote}${engineRules}${teacherBrainRules}${teachingFormatRules}${nativeLanguageGuidance}${courseFocusGuidance}${memoryBlock}${closingRule}`;
 }
